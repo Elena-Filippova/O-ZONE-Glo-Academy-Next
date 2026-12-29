@@ -1,6 +1,6 @@
 import localFont from "next/font/local"
 import "./scss/style.scss";
-import Header from './ui/header'
+import Header from './ui/Header'
 import Cart from "./ui/Cart";
 
 const GTEestiProText = localFont({

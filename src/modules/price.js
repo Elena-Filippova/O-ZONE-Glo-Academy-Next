@@ -1,0 +1,45 @@
+import getData from './getData.js'
+import renderGoods from './renderGoods.js'
+import { priceFilter, hotSaleFilter } from './filters.js'
+
+const price = () => {
+  const minInput = document.getElementById('min')
+  const maxInput = document.getElementById('max')
+  const checkboxInput = document.getElementById('discount-checkbox')
+  const checkboxSpan = document.querySelector('.filter-check_checkmark')
+
+  const filterHandler = () => {
+    getData().then((data) => {
+      renderGoods(
+        priceFilter(
+          hotSaleFilter(data, checkboxInput.checked),
+          minInput.value,
+          maxInput.value
+        )
+      )
+    })
+  }
+
+  checkboxInput.addEventListener('change', () => {
+    if (checkboxInput.checked) {
+      checkboxSpan.classList.add('checked')
+    } else {
+      checkboxSpan.classList.remove('checked')
+    }
+
+    getData().then((data) => {
+        renderGoods(
+          priceFilter(
+            hotSaleFilter(data, checkboxInput.checked),
+            minInput.value,
+            maxInput.value
+          )
+        )
+    })
+  })
+
+  minInput.addEventListener('input', filterHandler)
+  maxInput.addEventListener('input', filterHandler)
+}
+
+export default price
